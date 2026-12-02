@@ -2,7 +2,7 @@
 using TMPro;
 using UnityEngine;
 
-public class DOFadeText : MonoBehaviour
+public class DOFadeText : EffectBase
 {
 
     //TextMeshProUGUIはCanvas用
@@ -17,7 +17,7 @@ public class DOFadeText : MonoBehaviour
 
     [SerializeField] bool isStart = true;
 
-     bool IsShowEnd = false;
+    // bool IsShowEnd = false;
     void Start()
     {
         textUgui = GetComponent<TextMeshProUGUI>();
@@ -49,21 +49,17 @@ public class DOFadeText : MonoBehaviour
             .SetLink(gameObject)
             .OnComplete(() => {
                 this.enabled = false;
-                IsShowEnd = true;
-
-
-
+                Complete();
             });
-
-            
     }
 
     public void Skip()
     {
-        if (IsShowEnd) return;
+        if (IsComplete) return;
 
-        IsShowEnd = true;
-        ShowWindow();
+        //ShowWindow();
+        Complete();
+
 
         textUgui.DOComplete();
 

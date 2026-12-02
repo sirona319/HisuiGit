@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 
 //AI
-public class BaseHP : MonoBehaviour
+public abstract class BaseHP : MonoBehaviour
 {
 
     #region HP

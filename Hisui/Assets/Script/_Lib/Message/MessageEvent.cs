@@ -7,11 +7,12 @@ using UnityEngine.UI;
 public class MessageEvent : MonoBehaviour
 {
     const float fadeSpeed = 1;
-    Image textBackImage;
-    Image readIcon;
-    TextMeshProUGUI messageUI;
+    [SerializeField] Image textBackImage;
+    [SerializeField] Image readIcon;
+    [SerializeField] TextMeshProUGUI messageUI;
 
-    private void Start()
+
+    void Awake()
     {
         var me = GameObject.FindGameObjectWithTag("Message");
         if (me != null)
@@ -20,26 +21,6 @@ public class MessageEvent : MonoBehaviour
             readIcon = me.transform.Find("ReadImage").GetComponent<Image>();
             messageUI = me.transform.Find("TalkText").GetComponent<TextMeshProUGUI>();
         }
-
-        //var test = GetComponent<SignalReceiver>();
-        ///////////////デバッグ
-        //messageUI.enabled = true;
-        //readIcon.enabled = true;
-        //textBackImage.enabled = true;
-
-        //var p = GameObject.FindGameObjectWithTag(TagName.Player);
-        //if (p != null)
-        //    p.GetComponent<PlayerMove>().MoveStop();
-
-
-        //const float targetAlpha = 0.7f;
-        //var tColor = textBackImage.color;
-        //tColor.a = targetAlpha;
-
-        ////endValue　フェード目標カラー
-        //textBackImage.DOColor(tColor, fadeSpeed).SetEase(Ease.Linear);
-        ///////////////
-
     }
 
     #region　アニメーションイベント
@@ -50,7 +31,6 @@ public class MessageEvent : MonoBehaviour
         messageUI.enabled = true;
         readIcon.enabled = true;
         textBackImage.enabled = true;
-
 
 
         var mColor = messageUI.color;
@@ -70,7 +50,6 @@ public class MessageEvent : MonoBehaviour
 
         //messageUI.enabled = false;
         readIcon.enabled = false;
-
 
 
         var mColor = messageUI.color;

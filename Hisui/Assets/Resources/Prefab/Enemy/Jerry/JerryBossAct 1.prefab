@@ -22,7 +22,7 @@ GameObject:
   - component: {fileID: 3673270879787756207}
   - component: {fileID: 1879280389597195972}
   - component: {fileID: 7911969475962909799}
-  - component: {fileID: 1618500919150273606}
+  - component: {fileID: 1334016756505792961}
   m_Layer: 7
   m_Name: JerryBossAct 1
   m_TagString: Enemy
@@ -521,8 +521,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1aa440c265e3754bae9d71fb3bde968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHP
-  maxHP: 10
-  clip: {fileID: 8300000, guid: 3f8226240ec8c484b85332dc3b8d60ff, type: 3}
+  maxHP: 15
+  clip: {fileID: 8300000, guid: 10d398f4a9ef1dd4a80cd60bb7635ffb, type: 3}
   lifeImage:
   - {fileID: 0}
   - {fileID: 0}
@@ -544,7 +544,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
---- !u!114 &1618500919150273606
+--- !u!114 &1334016756505792961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -553,11 +553,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 667880770115362332}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a18b289f2588a0419e0255296400c9f, type: 3}
+  m_Script: {fileID: 11500000, guid: 86c63802236cd8a479b598ebe587c098, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseDmg
+  m_EditorClassIdentifier: Assembly-CSharp::JerryBossDmg
   dmgTimeMax: 1
-  dmgPt: {fileID: 4088070497662250838, guid: 9abc7653719edce42bf0d665ae289b92, type: 3}
+  dmgPt: {fileID: 0}
   dmgTime: 0
 --- !u!1 &6544570461165495860
 GameObject:

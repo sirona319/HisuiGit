@@ -7,7 +7,7 @@ public class SpriteMove : MonoBehaviour
     [SerializeField] float rotSpeed = 5f;
 
 
-    [SerializeField] List<Transform> moveTrans;
+    [SerializeField] public List<Transform> moveTrans;
     [SerializeField] List<Vector3> moveVector;
     float endLength = 0.5f;
     //[SerializeField] List<float> endLength;
@@ -19,7 +19,7 @@ public class SpriteMove : MonoBehaviour
 
     void Start()
     {
-        transform.DetachChildren();
+        //transform.DetachChildren();
 
         foreach (var mt in moveTrans)
         {

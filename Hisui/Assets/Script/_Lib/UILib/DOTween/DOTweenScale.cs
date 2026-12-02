@@ -14,12 +14,6 @@ public class DOTweenScale : MonoBehaviour
         .SetLoops(-1, LoopType.Restart);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void OnDestroy()
     {
         DOTween.Kill(this.transform);

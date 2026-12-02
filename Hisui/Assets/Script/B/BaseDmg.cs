@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class BaseDmg : MonoBehaviour, IDamage
+public abstract class BaseDmg : MonoBehaviour, IDamage
 {
     [SerializeField] float dmgTimeMax = 1f;
     [SerializeField] ParticleSystem dmgPt;

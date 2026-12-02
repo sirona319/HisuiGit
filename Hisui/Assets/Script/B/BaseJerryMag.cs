@@ -1,7 +1,7 @@
 ﻿using NaughtyAttributes;
 using UnityEngine;
 
-public class BaseJerryMag : BaseMagazine
+public abstract class BaseJerryMag : BaseMagazine
 {
 
     [SerializeField] protected PoolControl poolCtr;

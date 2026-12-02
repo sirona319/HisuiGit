@@ -1,12 +1,10 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
-public class DOScale : MonoBehaviour
+public class DOScale : EffectBase
 {
 
     [SerializeField] float targetVal = 1f;
-
-
 
 
     [SerializeField] MonoBehaviour comp;
@@ -20,8 +18,9 @@ public class DOScale : MonoBehaviour
 
             StartCoroutine(MyLib.DelayCoroutine(enableTime, () =>
             {
-                if(comp!=null)
-                    comp.enabled = true;
+                Complete();
+                //if(comp!=null)
+                  //  comp.enabled = true;
             }));
         };
     }

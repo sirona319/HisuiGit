@@ -2,7 +2,7 @@
 using UnityEngine.UI;
 
 [DisallowMultipleComponent]
-public class BossHP : BaseHP
+public class JerryBossHP : BaseHP
 {
 
     //[SerializeField] Image[] lifeImage;

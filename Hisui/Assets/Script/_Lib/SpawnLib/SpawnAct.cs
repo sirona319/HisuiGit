@@ -10,7 +10,7 @@ public class SpawnAct : MonoBehaviour
 
 
     [SerializeField] float spawnTimer = 0f;
-    [SerializeField] SpawnAct spawnActNext = null;
+    [SerializeField] GameObject spawnActNext = null;
     [SerializeField] List<CharaBase> spawnGos;
     [Range(0f, 20f)]
     [SerializeField] List<float> spawnTimes;

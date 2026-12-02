@@ -44,10 +44,6 @@ public class FadeScene : MonoBehaviour
         fade.Range = cutoutRange;
         //Debug.Log("FadeScene Start");
 
-
-
-
-
         //プレイヤー座標を受け取る？
         //FadeOut(1f);
 
