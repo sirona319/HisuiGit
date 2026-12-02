@@ -33,44 +33,6 @@ public static class MyLib
             + moveVector * elapsedTime;
     }
 
-    //    if(sinType == SinType.Add)
-    //    addSinTime = Time.deltaTime;
-    //else if(sinType == SinType.Sub)
-    //    addSinTime = -Time.deltaTime;
-
-
-    //毎フレーム位置にSin値を加算しているため、位置が累積していく問題
-    //上下　浮遊のような動き
-    //public static void LoopMotionSinWait(float sinTime,Transform t,float addX,float addY)
-    //{
-    //    //float sin = Mathf.Sin(Time.time);
-    //    float sin = Mathf.Sin(sinTime);
-    //    t.position = new Vector3(t.position.x + (sin * addX), t.position.y+(sin * addY), 0);
-    //}
-
-    //Vector3で移動方向　周期的なカーブ移動
-    //public static void LoopMotionSinVector(float sinTime, Transform t, Vector3 addVec/*float addX, float addY*/, Vector3 v)
-    //{
-    //    float sin = Mathf.Sin(sinTime);
-    //    t.position = new Vector3(t.position.x + (sin * addVec.x), t.position.y + (sin * addVec.y), 0);
-
-    //    var tp = t.position;
-    //    tp += v;
-    //    t.position = tp;
-
-    //}
-
-    //public static void LoopMotionCosVector(Transform t, Vector3 addVec/*float addX, float addY*/, Vector3 v)
-    //{
-    //    float sin = Mathf.Cos(Time.time);
-    //    t.position = new Vector3(t.position.x + (sin * addVec.x), t.position.y + (sin * addVec.y), 0);
-
-    //    var tp = t.position;
-    //    tp += v;
-    //    t.position = tp;
-
-    //}
-
     #endregion
 
     #region　トリガー　判定
@@ -89,66 +51,6 @@ public static class MyLib
     #endregion
 
     #region　キャラ
-
-    /// <summary>
-    /// 一番近い敵の座標を取得
-    /// </summary>
-    /// <param name="pos">プレイヤーなどのオブジェクト座標</param>
-    /// <returns>一番近い敵の座標を返す</returns>
-    //public static Vector3 EnemysNearVec(Vector3 pos)
-    //{
-    //    var Enemys = GameObject.FindGameObjectsWithTag("Enemy");
-    //    if (Enemys.Length == 0)
-    //        return Vector3.zero;
-
-    //    Vector3 nearVec = Enemys[0].transform.position;
-    //    float nearLen = Vector3.Distance(pos, nearVec);
-    //    foreach (GameObject enemy in Enemys)
-    //    {
-    //        float enemyLen = Vector3.Distance(pos, enemy.transform.position);
-    //        if (enemyLen <= nearLen)
-    //        {
-    //            nearVec = enemy.transform.position;
-    //            nearLen = enemyLen;//距離の更新
-    //        }
-    //    }
-
-    //    return nearVec;
-    //}
-
-    ///// 一番近い敵を返す
-    //public static EnemyBase EnemysNearScr(Vector3 pos)
-    //{
-    //    var Enemys = GameObject.FindGameObjectsWithTag(TagName.Enemy);
-    //    if (Enemys.Length == 0)
-    //        return null;
-
-    //    Vector3 nearVec = Enemys[0].transform.position;
-    //    float nearLen = Vector3.Distance(pos, nearVec);
-    //    EnemyBase saveEnemy = null;
-    //    foreach (GameObject enemy in Enemys)
-    //    {
-    //        var baseEnemy = enemy.GetComponent<EnemyBase>();
-    //        //敵が死んでいたら無効　
-    //        //if (baseEnemy.GetState() == (int)EnemyStateController.EnemyStateType.EnemyStateChild_Dead)
-    //        //{
-    //            //baseEnemy.rockImage.enabled = false;
-    //           // continue;
-    //       // }
-
-    //        float enemyLen = Vector3.Distance(pos, baseEnemy.transform.position);
-    //        if (enemyLen <= nearLen)
-    //        {
-    //            //nearVec = baseEnemy.transform.position;
-
-    //            nearLen = enemyLen;//距離の更新
-
-    //            saveEnemy = baseEnemy;//距離が近い敵の保存
-    //        }
-    //    }
-
-    //    return saveEnemy;
-    //}
 
     /// 一番近いキャラオブジェクトを返す
     public static CharaBase CharaNearScr(Vector3 pos, string tagName)
@@ -325,18 +227,6 @@ public static class MyLib
         return new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * speed;
     }
 
-    //Vector3用　引数
-    //public static Vector2 SetVelocityAngle2D(Vector3 velocity, float angle, float speed)
-    //{
-    //    // X方向の移動量を設定する
-    //    velocity.x = speed * Mathf.Cos(angle * Mathf.Deg2Rad);
-
-    //    // Y方向の移動量を設定する
-    //    velocity.y = speed * Mathf.Sin(angle * Mathf.Deg2Rad);
-
-    //    return velocity;
-    //}
-
 
     #endregion
 
@@ -429,6 +319,7 @@ public static class MyLib
     //    );
     //}
     /// <summary>
+    /// レイの表示Scene右上の球体Gizmob Onにする
     /// マウス位置からRaycastを実行する
     /// </summary>
     /// <returns>オブジェクトに当たった場合 true</returns>
@@ -497,157 +388,7 @@ public static class MyLib
 
 
 
-    ////レイの表示Scene右上の球体Gizmob Onにする 使わない？
-    //public static GameObject DebugRayViewCameraPosZ(bool DebugDraw = true)
-    //{
-    //    const float distance = 1000;   // 飛ばす&表示するRayの長さ
-    //    const float duration = 50; // 表示期間（秒）
-
-    //    Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-    //    if (DebugDraw)
-    //        Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
-
-    //    RaycastHit hit = new RaycastHit();
-    //    if (Physics.Raycast(ray, out hit, distance))
-    //    {
-
-    //        if (DebugDraw)
-    //            Debug.Log(hit.collider.gameObject.name);
-
-    //    }
-
-    //    return hit.collider.gameObject;
-    //}
-
-    ////レイの表示Scene右上の球体Gizmob Onにする 座標を返す　オブジェクトがあたっていないときは飛ばした先の座標を返す　使わない？
-    //public static Vector3 DebugRayViewCameraPosXZ(bool DebugDraw = true)
-    //{
-    //    const float distance = 1000;   // 飛ばす&表示するRayの長さ
-    //    const float duration = 50; // 表示期間（秒）
-
-    //    Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-    //    if (DebugDraw)
-    //        Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
-
-    //    var hit = new RaycastHit();
-    //    if (Physics.Raycast(ray, out hit, distance))
-    //    {
-    //        if (DebugDraw)
-    //            Debug.Log(hit.collider.gameObject.name);
-
-    //        return new Vector3(hit.point.x, 0f, hit.point.z);
-    //    }
-
-    //    return Vector3.zero;
-    //}
-
-    ////特定のレイヤーのみ
-    ////public static GameObject DebugRayViewCameraPosZLayer(string layerName = "", bool DebugDraw = true)
-    ////{
-    ////    const float distance = 1000f;
-    ////    const float duration = 50f;
-
-    ////    Camera mainCam = Camera.main;
-    ////    if (mainCam == null) return null;
-
-    ////    Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-    ////    if (DebugDraw)
-    ////    {
-    ////        Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
-    ////    }
-
-    ////    // レイヤーマスクの作成（引数が空なら全レイヤーを対象にする）
-    ////    int layerMask = string.IsNullOrEmpty(layerName) ? Physics.DefaultRaycastLayers : 1 << LayerMask.NameToLayer(layerName);
-
-    ////    // 引数に layerMask を追加
-    ////    if (Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
-    ////    {
-    ////        if (DebugDraw) Debug.Log($"Hit [{layerName}]: {hit.collider.gameObject.name}");
-    ////        return hit.collider.gameObject;
-    ////    }
-
-    ////    return null;
-    ////}
-
-    ////AI
-    ////使わない
-
-
-    ////
-    //public static GameObject DebugRayViewCameraPosZLayer(
-    //params string[] layerNames)
-    //{
-    //    //使わない
-    //    return DebugRayViewCameraPosZLayer(true, layerNames);
-    //}
-
-    ////(1 << LayerMask.NameToLayer("Enemy")) | (1 << LayerMask.NameToLayer("NPC"))    //使わない
-    ////AI
-    //public static GameObject DebugRayViewCameraPosZLayer(
-    //    bool debugDraw = true,
-    //    params string[] layerNames)
-    //{
-    //    const float distance = 1000f;
-    //    const float duration = 50f;
-
-    //    Camera mainCam = Camera.main;
-    //    if (mainCam == null || Mouse.current == null)
-    //        return null;
-
-    //    Vector2 mousePos = Mouse.current.position.ReadValue();
-    //    Ray ray = mainCam.ScreenPointToRay(mousePos);
-
-    //    if (debugDraw)
-    //        Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration);
-
-    //    int layerMask = layerNames == null || layerNames.Length == 0
-    //        ? Physics.DefaultRaycastLayers
-    //        : LayerMask.GetMask(layerNames);
-
-    //    if (!Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
-    //        return null;
-
-    //    if (debugDraw)
-    //        Debug.Log($"Hit [{string.Join(", ", layerNames)}]: {hit.collider.gameObject.name}");
-
-    //    return hit.collider.gameObject;
-    //}
-
-    //public static int GetLayerMask(params string[] layerNames)
-    //{
-    //    return LayerMask.GetMask(layerNames);
-    //}
-
-    //メインカメラのZ位置 cameraZ
-    //public static GameObject DebugRayViewCameraZ(float cameraZ)
-    //{
-    //    Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, cameraZ));
-
-    //    Vector3 targetDir = worldPos + new Vector3(0, 0, 100f);//(MousePos + Vector3.forward) - MousePos;
-
-    //    //Debug.DrawRay(worldPos, targetDir * 100, Color.red, 100, false);        //レイの描画
-
-
-    //    float distance = 1000;   // 飛ばす&表示するRayの長さ
-    //    float duration = 50; // 表示期間（秒）
-
-    //    Ray ray = Camera.main.ScreenPointToRay(worldPos);
-    //    Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
-
-    //    RaycastHit hit = new RaycastHit();
-    //    if (Physics.Raycast(ray, out hit, distance))
-    //    {
-    //        GameObject hitObject = hit.collider.gameObject;
-    //        Debug.Log(hitObject.name);
-
-    //        return hitObject;
-    //    }
-
-    //    return null;
-    //}
+  
 
     #endregion
 
@@ -662,7 +403,6 @@ public static class MyLib
     }));
      */
 
-
     /// <summary>
     /// 一定時間後に処理を呼び出すコルーチン
     /// </summary>
@@ -674,31 +414,6 @@ public static class MyLib
         yield return new WaitForSeconds(seconds);
         action?.Invoke();
     }
-
-    /// <summary>
-    /// 条件がtrueなら呼び出すコルーチン
-    /// </summary>
-    /// <param name="seconds">秒</param>
-    /// <param name="action">関数内の処理</param>
-    /// <returns></returns>
-    //public static IEnumerator DelayCoroutineIfUntil(bool flg, Action action)
-    //{
-
-    //    yield return new WaitUntil(() => flg);//trueなら
-
-
-    //    action?.Invoke();
-    //}
-
-    //public static IEnumerator DelayCoroutineIfWhile(bool IfBreak, Action action)
-    //{
-
-    //    yield return new WaitWhile(() => IfBreak);//While  falseで実行
-
-    //    action?.Invoke();
-
-    //    yield break;
-    //}
 
     /// <summary>
     /// 一定時間後に処理を定期的に呼び出すコルーチン　存在する限りずっと
@@ -750,51 +465,6 @@ public static class MyLib
 
         action?.Invoke();
     }
-
-    /// <summary>
-    /// 一定時間後に処理を定期的に呼び出すコルーチン　条件ででループ終了
-    /// </summary>
-    /// <param name="seconds">秒</param>
-    /// <param name="action">関数内の処理</param>
-    /// <returns></returns>
-    //public static IEnumerator LoopDelayCoroutineIf(bool IfBreak, Action action, float seconds=0, string debug ="クラス名など")
-    //{
-    //    while (IfBreak)
-    //    {
-    //        //if (!IfBreak)
-    //         //   break;
-
-    //        yield return new WaitForSeconds(seconds);
-    //        action?.Invoke();
-
-
-
-    //    }
-
-    //    Debug.Log(debug);
-
-    //}
-
-
-    /// <summary>
-    /// 条件がtrueなら呼び出すコルーチン
-    /// </summary>
-    /// <param name="seconds">秒</param>
-    /// <param name="action">関数内の処理</param>
-    /// <returns></returns>
-    //public static IEnumerator BoolDelayCoroutine(bool flg, Action action, float seconds = 0f)
-    //{
-    //    yield return new WaitForSeconds(seconds);
-
-    //    yield return new WaitUntil(() => flg);//trueなら通る
-    //    //yield return new WaitWhile(()=>flg);falseなら
-
-    //    //yield return new WaitForSeconds(seconds);
-
-    //    action?.Invoke();
-    //}
-
-
 
     #endregion
 
