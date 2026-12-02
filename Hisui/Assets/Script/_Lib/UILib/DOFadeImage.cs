@@ -52,7 +52,6 @@ public class DOFadeImage : EffectBase
 
        // IsShowEnd = true;
         //ShowWindow();
-        Complete();
 
         image.ToList().ForEach(x =>
         {
@@ -60,6 +59,7 @@ public class DOFadeImage : EffectBase
 
         });
 
-        this.enabled = false;
+        Complete();
+        enabled = false;
     }
 }

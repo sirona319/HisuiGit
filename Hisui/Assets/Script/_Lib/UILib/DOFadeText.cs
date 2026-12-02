@@ -57,12 +57,9 @@ public class DOFadeText : EffectBase
     {
         if (IsComplete) return;
 
-        //ShowWindow();
-        Complete();
-
-
         textUgui.DOComplete();
 
+        Complete();
         this.enabled = false;
     }
 

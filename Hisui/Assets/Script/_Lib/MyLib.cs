@@ -27,6 +27,8 @@ public static class MyLib
     //else if(sinType == SinType.Sub)
     //    addSinTime = -Time.deltaTime;
 
+
+    //毎フレーム位置にSin値を加算しているため、位置が累積していく問題
     //上下　浮遊のような動き
     public static void LoopMotionSinWait(float sinTime,Transform t,float addX,float addY)
     {
@@ -117,7 +119,7 @@ public static class MyLib
             var y = pos.y + Random.Range(-1f, 1f) * magnitudeY;
 
             //カメラを揺らす際など　y座標を変更するようにしたりする現在変更していない
-            trans.localPosition = new Vector3(x, pos.y, zPos);
+            trans.localPosition = new Vector3(x, y, zPos);
 
             elapsed += Time.deltaTime;
 
@@ -127,6 +129,8 @@ public static class MyLib
         trans.localPosition = pos;
     }
 
+
+    //基準位置に戻さずランダム値を加算するため、徐々に位置がずれていきます
     //使い方　持続的に揺らすときなどに　Start関数などでループコルーチンを登録
     //const float power = 0.03f;
     //const int frame = 25;
@@ -713,29 +717,54 @@ public static class MyLib
 
     }
 
+    //StartCoroutine(MyLib.LoopDelayCoroutineIf(
+    //    () => isLoop,
+    //    () => Debug.Log("実行"),
+    //    1f
+    //));
+    public static IEnumerator LoopDelayCoroutineIf(
+    Func<bool> condition, Action action, float seconds = 0)
+    {
+        while (condition())
+        {
+            yield return new WaitForSeconds(seconds);
+            action?.Invoke();
+        }
+    }
+
+    public static IEnumerator DelayCoroutineIf(
+    Func<bool> condition, Action action, float seconds = 0)
+    {
+        if (condition())
+        {
+            yield return new WaitForSeconds(seconds);
+            action?.Invoke();
+        }
+    }
+
     /// <summary>
     /// 一定時間後に処理を定期的に呼び出すコルーチン　条件ででループ終了
     /// </summary>
     /// <param name="seconds">秒</param>
     /// <param name="action">関数内の処理</param>
     /// <returns></returns>
-    public static IEnumerator LoopDelayCoroutineIf(bool IfBreak, Action action, float seconds=0, string debug ="クラス名など")
-    {
-        while (IfBreak)
-        {
-            //if (!IfBreak)
-             //   break;
+    //public static IEnumerator LoopDelayCoroutineIf(bool IfBreak, Action action, float seconds=0, string debug ="クラス名など")
+    //{
+    //    while (IfBreak)
+    //    {
+    //        //if (!IfBreak)
+    //         //   break;
 
-            yield return new WaitForSeconds(seconds);
-            action?.Invoke();
+    //        yield return new WaitForSeconds(seconds);
+    //        action?.Invoke();
 
 
 
-        }
+    //    }
 
-        Debug.Log(debug);
+    //    Debug.Log(debug);
 
-    }
+    //}
 
 
     /// <summary>
