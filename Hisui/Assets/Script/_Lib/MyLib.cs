@@ -18,23 +18,6 @@ public static class MyLib
     }
     #endregion
 
-    #region  sin移動
-
-    //AI
-    public static Vector3 GetSinMovePosition(
-        Vector3 startPos,
-        float elapsedTime,
-        Vector3 sinVector,
-        Vector3 moveVector,
-        float angularSpeed = 1f)
-    {
-        return startPos
-            + sinVector * Mathf.Sin(elapsedTime * angularSpeed)
-            + moveVector * elapsedTime;
-    }
-
-    #endregion
-
     #region　トリガー　判定
 
 
@@ -78,6 +61,22 @@ public static class MyLib
 
     #endregion
 
+    #region  sin移動
+
+    //AI
+    public static Vector3 GetSinMovePosition(
+        Vector3 startPos,
+        float elapsedTime,
+        Vector3 sinVector,
+        Vector3 moveVector,
+        float angularSpeed = 1f)
+    {
+        return startPos
+            + sinVector * Mathf.Sin(elapsedTime * angularSpeed)
+            + moveVector * elapsedTime;
+    }
+
+    #endregion
 
     #region 揺れ
 
@@ -309,6 +308,16 @@ public static class MyLib
 
 
     //AI
+
+
+    public static GameObject GetMouseHitObject(
+    int layerMask = Physics.DefaultRaycastLayers)
+    {
+        if (GetMouseRaycast(out RaycastHit hit, 1000f, layerMask))
+            return hit.collider.gameObject;
+
+        return null;
+    }
 
     //if (GetMouseRaycast(out RaycastHit hit))
     //{

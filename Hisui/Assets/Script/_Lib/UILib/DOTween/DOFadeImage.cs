@@ -17,7 +17,6 @@ public class DOFadeImage : EffectBase
 
     [SerializeField] bool isStart = true;
 
-    //bool IsShowEnd = false;
     void Start()
     {
 
@@ -39,7 +38,6 @@ public class DOFadeImage : EffectBase
                 .SetLink(gameObject)
                 .OnComplete(() => {
                     this.enabled = false;
-                   // IsShowEnd = true;
                     Complete();
                 });
         });
@@ -49,9 +47,6 @@ public class DOFadeImage : EffectBase
     public void Skip()
     {
         if (IsComplete) return;
-
-       // IsShowEnd = true;
-        //ShowWindow();
 
         image.ToList().ForEach(x =>
         {

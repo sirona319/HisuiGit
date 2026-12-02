@@ -8,8 +8,8 @@ public class DOLocalMoveX : EffectBase
     [SerializeField] float moveTime = 1f;
     [SerializeField] float enableTime = 0f;
 
-    [Header("移動後の起動コンポーネント")]
-    [SerializeField] MonoBehaviour[] comp;
+   // [Header("移動後の起動コンポーネント")]
+    //[SerializeField] MonoBehaviour[] comp;
 
     private void OnEnable()
     {
@@ -18,8 +18,6 @@ public class DOLocalMoveX : EffectBase
 
             StartCoroutine(MyLib.DelayCoroutine(enableTime, () =>
             {
-                //if (comp[0] != null)
-                 //   comp.ToList().ForEach(x => x.enabled=true);
                 Complete();
             }));
         };

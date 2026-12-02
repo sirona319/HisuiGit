@@ -17,25 +17,12 @@ public class DOFadeText : EffectBase
 
     [SerializeField] bool isStart = true;
 
-    // bool IsShowEnd = false;
     void Start()
     {
         textUgui = GetComponent<TextMeshProUGUI>();
-        //コルーチンの起動　フェード
-        //StartCoroutine(MyLib.DelayCoroutine(4f, () =>
-        //{
 
-        //    //if (textUgui.text == "START")
-        //   // {
-        //   //     transform.GetComponent<TitleEvent>().enabled = true;
-        //   // }
-
-        //    IsShowEnd = true;
          if(isStart)
             ShowWindow();
-
-
-        //}));
 
     }
 
@@ -63,9 +50,4 @@ public class DOFadeText : EffectBase
         this.enabled = false;
     }
 
-    //private void OnDestroy()
-    //{
-    //    DOTween.Kill(this.transform);
-    //    Debug.Log(this.GetType().FullName + "Destroy");
-    //}
 }

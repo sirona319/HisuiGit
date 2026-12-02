@@ -17,7 +17,7 @@ public class SoundManager : Singleton<SoundManager>
     [SerializeField] float bgmVol=.03f;
     [SerializeField] AudioMixerGroup targetMixerGroup;
     [SerializeField]AudioClip[] clipList;
-    [SerializeField] List<AudioSource> sourceLists=new ();
+    [SerializeField] List<AudioSource> bgmLists=new ();
 
     [SerializeField] public AudioSource se;
     private void Awake()
@@ -33,7 +33,7 @@ public class SoundManager : Singleton<SoundManager>
             source.volume = 0;
             source.outputAudioMixerGroup = targetMixerGroup;
             source.playOnAwake = false;
-            sourceLists.Add(source);
+            bgmLists.Add(source);
         }
 
         //オーディオミキサーはResourcesフォルダに作成する
@@ -65,7 +65,7 @@ public class SoundManager : Singleton<SoundManager>
         const float OUTTIME = 0.3f;
         const float INTIME = 2f;
 
-        foreach (AudioSource sl in sourceLists)
+        foreach (AudioSource sl in bgmLists)
         {
             sl.DOKill();
             if (sl.clip == clip)

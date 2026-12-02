@@ -7,7 +7,7 @@ public class DOScale : EffectBase
     [SerializeField] float targetVal = 1f;
 
 
-    [SerializeField] MonoBehaviour comp;
+    //[SerializeField] MonoBehaviour comp;
     [SerializeField] float enableTime = 1f;
 
 
@@ -19,8 +19,6 @@ public class DOScale : EffectBase
             StartCoroutine(MyLib.DelayCoroutine(enableTime, () =>
             {
                 Complete();
-                //if(comp!=null)
-                  //  comp.enabled = true;
             }));
         };
     }
