@@ -35,7 +35,8 @@ public class JerryCircleMag : BaseJerryMag
 
         if (intervalTime > 0) return;
 
-        MyLib.MyPlayOneSound(clip, audioSource); // 水滴
+        audioSource.PlayOneShot(clip);
+        //MyLib.MyPlayOneSound(clip, audioSource); // 水滴
         CircleOneShot();
 
         intervalTime = intervalTimeMax;

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 //using UnityEngine.InputSystem; ProjectSetting→Player→OtherSettings→ActiveInputHandlingをInputSystemPackageにする必要がある
 public class MouseControl : MonoBehaviour
 {
@@ -16,13 +17,18 @@ public class MouseControl : MonoBehaviour
     {
 
         SetlectObjMove();
-        if (Input.GetMouseButtonDown(LEFT))
+        if (Mouse.current.leftButton.isPressed)
         {
             //MyLib.DebugRayViewCameraZ();
 
-            selectObj = MyLib.DebugRayViewCameraPosZ();
 
-            if(selectObj!= null )
+            if (MyLib.GetMouseRaycast(out RaycastHit hit))
+                selectObj = hit.transform.gameObject;
+
+            Debug.Log(selectObj);
+                //selectObj = MyLib.DebugRayViewCameraPosZ();
+
+            if (selectObj!= null )
             if(selectObj.isStatic)
             {
                 selectObj = null;
@@ -34,7 +40,7 @@ public class MouseControl : MonoBehaviour
 
     void SetlectObjMove()
     {
-        if (!Input.GetMouseButton(LEFT)) return;
+        if (!Mouse.current.leftButton.isPressed) return;
         if (selectObj == null) return;
 
         const float SPEED = 0.4f;

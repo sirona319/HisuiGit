@@ -8,11 +8,14 @@ public class PlayerMagazine : BaseMagazine
     [SerializeField]float intervalTimeMax = 1f;
     [SerializeField] GameObject bullet;
     [SerializeField] AudioClip clip;
+    AudioSource audioSource;
+
     PoolControl poolCtr;
 
 
     private void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         poolCtr = GetComponent<PoolControl>();
     }
     void Start()
@@ -33,7 +36,8 @@ public class PlayerMagazine : BaseMagazine
             intervalTime = intervalTimeMax;
             NormalShot();
 
-            MyLib.MyPlayOneSound(clip,GetComponent<AudioSource>());
+            audioSource.PlayOneShot(clip);
+            //MyLib.MyPlayOneSound(clip,GetComponent<AudioSource>());
         }
 #endif
 

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Audio;
 
 public class JerryMag : BaseJerryMag
 {
@@ -30,7 +31,8 @@ public class JerryMag : BaseJerryMag
         {
             intervalTime = intervalTimeMax;
 
-            MyLib.MyPlayOneSound(clip, audioSource);//水滴
+            audioSource.PlayOneShot(clip);
+            //MyLib.MyPlayOneSound(clip, audioSource);//水滴
 
             Shot();
         }

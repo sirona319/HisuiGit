@@ -95,7 +95,8 @@ public abstract class BaseHP : MonoBehaviour
     {
         const float volume = 0.3f;
 
-        MyLib.MyPlayOneSound(clip, GetComponent<AudioSource>(), volume);
+        GetComponent<AudioSource>().PlayOneShot(clip, volume);
+        //MyLib.MyPlayOneSound(clip, GetComponent<AudioSource>(), volume);
 
 
         for (int i = hp; i < lifeImage.Length; i++)

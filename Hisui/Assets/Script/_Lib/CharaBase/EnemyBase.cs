@@ -17,7 +17,7 @@ public class EnemyBase : CharaBase
         base.Dead();
         gameObject.SetActive(false);
 
-        MyLib.MyPlayOneSound(dead, audioSe, 0.1f);
+        audioSe.PlayOneShot(dead, 0.1f);
         Debug.Log("DEADJERRY");
     }
 

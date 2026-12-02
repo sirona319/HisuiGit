@@ -107,9 +107,9 @@ public static class MyLib
         trans.localPosition = pos;
     }
 
-    public static IEnumerator DoShake2D(float duration, float magnitudeX, float magnitudeY, Transform trans, float zPos = 0f)
+    public static IEnumerator DoShake2D(float duration, float magnitudeX, float magnitudeY, Transform trans)
     {
-        Vector2 pos = trans.localPosition;
+        Vector3 pos = trans.localPosition;
 
         float elapsed = 0f;
 
@@ -119,7 +119,7 @@ public static class MyLib
             var y = pos.y + Random.Range(-1f, 1f) * magnitudeY;
 
             //カメラを揺らす際など　y座標を変更するようにしたりする現在変更していない
-            trans.localPosition = new Vector3(x, y, zPos);
+            trans.localPosition = new Vector3(x, y, pos.z);
 
             elapsed += Time.deltaTime;
 
@@ -152,20 +152,18 @@ public static class MyLib
 
     }
 
+    public static void DoShakeUpdate2D(
+    Vector3 startPos, float magnitude, Transform trans)
+    {
+        float x = startPos.x + Random.Range(-1f, 1f) * magnitude;
+        float y = startPos.y + Random.Range(-1f, 1f) * magnitude;
+
+        trans.localPosition = new Vector3(x, y, startPos.z);
+    }
+
     #endregion
 
     #region 回転
-
-
-
-    public static Quaternion GetAngleRotationFuncs(Vector3 tPos, Transform myTrans, float rotSpeed)
-    {
-        float targetAngle = GetTargetAngle2D(tPos, myTrans);
-
-        var velocity = SetVelocityAngle2D(targetAngle);
-
-        return TargetRotation2DZOnlyLerp(myTrans, velocity, rotSpeed); ;
-    }
 
     public static Quaternion TargetRotation(Transform target, Transform myTrans, float interpolant, Vector3 axis)
     {
@@ -299,28 +297,22 @@ public static class MyLib
 
     #region 移動
 
-    public static Vector3 KeepVecY(Vector3 vec, float val)
-    {
-        var Vec = vec;
-        Vec.y = val;
-        return vec = Vec;
-
-    }
-
     public static Vector3 KeepVecX(Vector3 vec, float val)
     {
-        var Vec = vec;
-        Vec.x = val;
-        return vec = Vec;
+        vec.x = val;
+        return vec;
+    }
 
+    public static Vector3 KeepVecY(Vector3 vec, float val)
+    {
+        vec.y = val;
+        return vec;
     }
 
     public static Vector3 KeepVecZ(Vector3 vec, float val)
     {
-        var Vec = vec;
-        Vec.z = val;
-        return vec = Vec;
-
+        vec.z = val;
+        return vec;
     }
     //public static Vector3 TargetMoveNormalized(Vector3 target, Vector3 pos)
     //{
@@ -401,118 +393,171 @@ public static class MyLib
 
     #region　レイ
 
+    //AI
 
-    //レイの表示Scene右上の球体Gizmob Onにする
+
+    //if (GetMouseRaycast(out RaycastHit hit))
+    //{
+    //    Vector3 pos = new Vector3(
+    //        hit.point.x,
+    //        0f,
+    //        hit.point.z
+    //    );
+    //}
+    /// <summary>
+    /// マウス位置からRaycastを実行する
+    /// </summary>
+    /// <returns>オブジェクトに当たった場合 true</returns>
+    public static bool GetMouseRaycast(
+        out RaycastHit hit,
+        float distance = 1000f,
+        bool debugDraw = false)
+    {
+        hit = default;
+
+        // Camera取得
+        Camera cam = Camera.main;
+        if (cam == null || Mouse.current == null)
+            return false;
+
+        // Ray生成
+        Ray ray = cam.ScreenPointToRay(
+            Mouse.current.position.ReadValue()
+        );
+
+        // Ray表示
+        if (debugDraw)
+            Debug.DrawRay(
+                ray.origin,
+                ray.direction * distance,
+                Color.red,
+                50f,
+                false
+            );
+
+        // Raycast
+        return Physics.Raycast(ray, out hit, distance);
+    }
+
+
+    //レイの表示Scene右上の球体Gizmob Onにする 使わない？
     public static GameObject DebugRayViewCameraPosZ(bool DebugDraw = true)
     {
-        float distance = 1000;   // 飛ばす&表示するRayの長さ
-        float duration = 50; // 表示期間（秒）
+        const float distance = 1000;   // 飛ばす&表示するRayの長さ
+        const float duration = 50; // 表示期間（秒）
 
-        //Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         if (DebugDraw)
             Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
 
         RaycastHit hit = new RaycastHit();
-        GameObject hitObject = null;
         if (Physics.Raycast(ray, out hit, distance))
         {
-            hitObject = hit.collider.gameObject;
 
             if (DebugDraw)
-                Debug.Log(hitObject.name);
+                Debug.Log(hit.collider.gameObject.name);
 
-            return hitObject;
         }
 
-        return hitObject;
+        return hit.collider.gameObject;
     }
 
-    //レイの表示Scene右上の球体Gizmob Onにする 座標を返す　オブジェクトがあたっていないときは飛ばした先の座標を返す
+    //レイの表示Scene右上の球体Gizmob Onにする 座標を返す　オブジェクトがあたっていないときは飛ばした先の座標を返す　使わない？
     public static Vector3 DebugRayViewCameraPosXZ(bool DebugDraw = true)
     {
-        float distance = 1000;   // 飛ばす&表示するRayの長さ
-        float duration = 50; // 表示期間（秒）
+        const float distance = 1000;   // 飛ばす&表示するRayの長さ
+        const float duration = 50; // 表示期間（秒）
 
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         if (DebugDraw)
             Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
 
-        RaycastHit hit = new RaycastHit();
-        GameObject hitObject = null;
+        var hit = new RaycastHit();
         if (Physics.Raycast(ray, out hit, distance))
         {
-            hitObject = hit.collider.gameObject;
-
             if (DebugDraw)
-                Debug.Log(hitObject.name);
+                Debug.Log(hit.collider.gameObject.name);
 
-            //return hitObject;
+            return new Vector3(hit.point.x, 0f, hit.point.z);
         }
 
-        return new Vector3(hit.point.x, 0f, hit.point.z);
+        return Vector3.zero;
     }
 
     //特定のレイヤーのみ
-    public static GameObject DebugRayViewCameraPosZLayer(string layerName = "", bool DebugDraw = true)
+    //public static GameObject DebugRayViewCameraPosZLayer(string layerName = "", bool DebugDraw = true)
+    //{
+    //    const float distance = 1000f;
+    //    const float duration = 50f;
+
+    //    Camera mainCam = Camera.main;
+    //    if (mainCam == null) return null;
+
+    //    Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+    //    if (DebugDraw)
+    //    {
+    //        Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
+    //    }
+
+    //    // レイヤーマスクの作成（引数が空なら全レイヤーを対象にする）
+    //    int layerMask = string.IsNullOrEmpty(layerName) ? Physics.DefaultRaycastLayers : 1 << LayerMask.NameToLayer(layerName);
+
+    //    // 引数に layerMask を追加
+    //    if (Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
+    //    {
+    //        if (DebugDraw) Debug.Log($"Hit [{layerName}]: {hit.collider.gameObject.name}");
+    //        return hit.collider.gameObject;
+    //    }
+
+    //    return null;
+    //}
+
+    //AI
+    public static GameObject DebugRayViewCameraPosZLayer(
+    params string[] layerNames)
     {
-        float distance = 1000f;
-        float duration = 50f;
-
-        Camera mainCam = Camera.main;
-        if (mainCam == null) return null;
-
-        Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
-
-        if (DebugDraw)
-        {
-            Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
-        }
-
-        // レイヤーマスクの作成（引数が空なら全レイヤーを対象にする）
-        int layerMask = string.IsNullOrEmpty(layerName) ? Physics.DefaultRaycastLayers : 1 << LayerMask.NameToLayer(layerName);
-
-        // 引数に layerMask を追加
-        if (Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
-        {
-            if (DebugDraw) Debug.Log($"Hit [{layerName}]: {hit.collider.gameObject.name}");
-            return hit.collider.gameObject;
-        }
-
-        return null;
+        return DebugRayViewCameraPosZLayer(true, layerNames);
     }
 
     //(1 << LayerMask.NameToLayer("Enemy")) | (1 << LayerMask.NameToLayer("NPC"))
-    public static GameObject DebugRayViewCameraPosZLayer(string layerName = "", string layerName2 = "", bool DebugDraw = true)
+    //AI
+    public static GameObject DebugRayViewCameraPosZLayer(
+        bool debugDraw = true,
+        params string[] layerNames)
     {
-        float distance = 1000f;
-        float duration = 50f;
+        const float distance = 1000f;
+        const float duration = 50f;
 
         Camera mainCam = Camera.main;
-        if (mainCam == null) return null;
+        if (mainCam == null || Mouse.current == null)
+            return null;
 
-        Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        Ray ray = mainCam.ScreenPointToRay(mousePos);
 
-        if (DebugDraw)
-        {
-            Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration, false);
-        }
+        if (debugDraw)
+            Debug.DrawRay(ray.origin, ray.direction * distance, Color.red, duration);
 
-        // レイヤーマスクの作成（引数が空なら全レイヤーを対象にする）
-        int layerMask = string.IsNullOrEmpty(layerName) ? Physics.DefaultRaycastLayers : 1 << LayerMask.NameToLayer(layerName)|
-            (1<<LayerMask.NameToLayer(layerName2));
+        int layerMask = layerNames == null || layerNames.Length == 0
+            ? Physics.DefaultRaycastLayers
+            : LayerMask.GetMask(layerNames);
 
-        // 引数に layerMask を追加
-        if (Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
-        {
-            if (DebugDraw) Debug.Log($"Hit [{layerName}]: {hit.collider.gameObject.name}");
-            return hit.collider.gameObject;
-        }
+        if (!Physics.Raycast(ray, out RaycastHit hit, distance, layerMask))
+            return null;
 
-        return null;
+        if (debugDraw)
+            Debug.Log($"Hit [{string.Join(", ", layerNames)}]: {hit.collider.gameObject.name}");
+
+        return hit.collider.gameObject;
     }
+
+    //public static int GetLayerMask(params string[] layerNames)
+    //{
+    //    return LayerMask.GetMask(layerNames);
+    //}
 
     //メインカメラのZ位置 cameraZ
     //public static GameObject DebugRayViewCameraZ(float cameraZ)
@@ -543,6 +588,9 @@ public static class MyLib
     //}
 
     #endregion
+
+
+
 
     #region　キャラ
 
@@ -633,16 +681,19 @@ public static class MyLib
         CharaBase saveChara = null;
         foreach (GameObject chara in charas)
         {
-            var baseChara = chara.GetComponent<CharaBase>();
+            if (!chara.TryGetComponent(out CharaBase baseChara))
+                continue;
+
+            //var baseChara = chara.GetComponent<CharaBase>();
 
             float charaLen = Vector3.Distance(pos, baseChara.transform.position);
-            if (charaLen <= nearLen)
-            {
+            if (charaLen >= nearLen)
+                continue;
 
-                nearLen = charaLen;//距離の更新
+            nearLen = charaLen;//距離の更新
 
-                saveChara = baseChara;//距離が近い敵の保存
-            }
+            saveChara = baseChara;//距離が近い敵の保存
+            
         }
 
         return saveChara;
@@ -728,6 +779,10 @@ public static class MyLib
         while (condition())
         {
             yield return new WaitForSeconds(seconds);
+
+            if (!condition())
+                yield break;
+
             action?.Invoke();
         }
     }
@@ -735,6 +790,9 @@ public static class MyLib
     public static IEnumerator DelayCoroutineIf(
     Func<bool> condition, Action action, float seconds = 0)
     {
+        //if (!condition())
+       //     yield break;
+
         if (condition())
         {
             yield return new WaitForSeconds(seconds);
@@ -830,20 +888,21 @@ public static class MyLib
     /// </summary>
     /// <param name="name"></param>
     /// <param name="obj"></param>
-    public static AudioSource MyPlayOneSound(AudioClip clip, AudioSource audio, float volume = 1f)
-    {
-        audio.PlayOneShot(clip, volume);
+    //public static AudioSource MyPlayOneSound(AudioClip clip, AudioSource audio, float volume = 1f)
+    //{
+    //    audio.PlayOneShot(clip, volume);
 
-        return audio;
-    }
+    //    return audio;
+    //}
 
     //Unity6のみ？AudioResource
+
     /// <summary>
     /// ボリューム調整なし
     /// </summary>
     /// <param name="name"></param>
     /// <param name="obj"></param>
-    public static AudioSource MyPlayOneSound(AudioResource ar, AudioSource audio)
+    public static AudioSource MyPlayOneSoundResource(AudioResource ar, AudioSource audio)
     {
         audio.resource = ar;
         audio.Play();
@@ -878,22 +937,22 @@ public static class MyLib
             audioSource.PlayOneShot(clip, volume);
     }
 
-    public static IEnumerator SoundFadeOffCoroutine(AudioSource audio, float fadeSpeed)
-    {
-        Debug.Log("サウンドフェード登録");
-        while (audio.volume >= 0)
-        {
-            yield return new WaitForSeconds(Time.deltaTime);
-            audio.volume -= fadeSpeed;
-            if (audio.volume <= 0)
-            {
-                audio.Stop();
-                break;
-            }
+    //public static IEnumerator SoundFadeOffCoroutine(AudioSource audio, float fadeSpeed)
+    //{
+    //    Debug.Log("サウンドフェード登録");
+    //    while (audio.volume >= 0)
+    //    {
+    //        yield return new WaitForSeconds(Time.deltaTime);
+    //        audio.volume -= fadeSpeed;
+    //        if (audio.volume <= 0)
+    //        {
+    //            audio.Stop();
+    //            break;
+    //        }
               
-        }
+    //    }
 
-    }
+    //}
 
     #endregion
 
