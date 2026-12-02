@@ -67,6 +67,12 @@ https://x.gd/vUvxo
 ◇　◇　◇　◇　◇　
 □◇□◇□◇□◇□
 
+・レイヤー
+default	                        LayerMask = 0
+0	                            対象レイヤーなし
+Physics2D.DefaultRaycastLayers	Ignore Raycast以外
+Physics2D.AllLayers	            全レイヤー
+
 
 
 
@@ -106,3 +112,18 @@ const float ROLLSPEED = 7f;
 var rot = Quaternion.AngleAxis(ROLLSPEED, Vector3.right);
 
 transform.rotation = transform.rotation * rot;
+
+
+
+    static void SetComponentsEnabled<T>(T[] components)
+        where T : Behaviour
+    {
+        if (components == null) return;
+
+        foreach (var comp in components)
+        {
+            if (comp == null) continue;
+
+            comp.enabled = !comp.enabled;
+        }
+    }

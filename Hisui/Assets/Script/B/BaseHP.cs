@@ -104,8 +104,9 @@ public abstract class BaseHP : MonoBehaviour
             if (lifeImage[i] == null) continue;
 
 
-            const float POW = 5f;
-            StartCoroutine(MyLib.DoShake(dmg.dmgTime, POW, lifeImage[i].transform));
+            const float POW = 0.1f;
+            StartCoroutine(MyLib.DoShake(0.5f, new Vector3(POW, POW, 0), transform));
+            //StartCoroutine(MyLib.DoShake(dmg.dmgTime, POW, lifeImage[i].transform));
 
         }
 

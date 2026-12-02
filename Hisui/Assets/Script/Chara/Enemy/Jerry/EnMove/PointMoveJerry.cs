@@ -7,7 +7,7 @@ using UnityEngine;
 public class PointMoveJerry : BaseMove
 {
     Rigidbody2D rb2;
-    const float rotSpeed = 5f;
+    const float rotSpeed = 400;
 
 
     [SerializeField] List<Transform> moveTrans;
@@ -36,7 +36,7 @@ public class PointMoveJerry : BaseMove
 
         GetComponent<SoundMove>().SoundPlay();
 
-
+        //transform.DetachChildren();
         foreach (var mt in moveTrans)
         {
             moveVector.Add(mt.position);
@@ -49,7 +49,7 @@ public class PointMoveJerry : BaseMove
     {
         if (PointUpdate()) return;
 
-        transform.rotation = MyLib.GetAngleRotationFunc2D(moveVector[targetNo], transform, rotSpeed);
+        transform.rotation = MyLib.TargetRotation2D(moveVector[targetNo], transform, rotSpeed);
 
         rb2.MovePosition(rb2.position + (Vector2)transform.up * (speed * Time.fixedDeltaTime));
 
@@ -73,7 +73,10 @@ public class PointMoveJerry : BaseMove
             if (isLoop)
                 targetNo = 0;
             else
+            {
                 targetNo = moveVector.Count - 1;
+                return true;
+            }
         }
 
         return false;
@@ -87,10 +90,11 @@ public class PointMoveJerry : BaseMove
 
         changeMove.enabled = true;
 
-        changeComps.ToList().ForEach(x => x.enabled = !x.enabled);
+        foreach (var comp in changeComps)
+            comp.enabled = !comp.enabled;
 
-        if (changeMags != null)
-            changeMags.ToList().ForEach(x => x.enabled = !x.enabled);
+        foreach (var mag in changeMags)
+            mag.enabled = !mag.enabled;
 
         GetComponent<TrailRenderer>().material.DOFade(endValue: 0, duration: 1f);
         this.enabled = false;

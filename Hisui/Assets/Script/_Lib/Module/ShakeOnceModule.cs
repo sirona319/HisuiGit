@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem.Controls;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 public class ShakeOnceModule : MonoBehaviour
 {
@@ -40,7 +41,8 @@ public class ShakeOnceModule : MonoBehaviour
 
 
 
-        StartCoroutine(MyLib.DoShake(shakeLength, power, transform));
+        //StartCoroutine(MyLib.DoShake(shakeLength, power, transform));
+        StartCoroutine(MyLib.DoShake(0.5f, new Vector3(power, power, power), transform));
 
     }
 

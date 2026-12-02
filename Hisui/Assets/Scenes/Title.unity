@@ -14969,6 +14969,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatMoveJerry
   floatSpeed: 0.005
+  rotSpeed: 10
 --- !u!114 &1120258956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20144,6 +20145,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1581696467}
   - component: {fileID: 1581696468}
+  - component: {fileID: 1581696469}
   m_Layer: 0
   m_Name: DEBUG
   m_TagString: Untagged
@@ -20306,13 +20308,29 @@ MonoBehaviour:
         m_MethodName: SetSWave
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 423244659}
+          m_ObjectArgument: {fileID: 925225744}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1581696469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581696466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 296c522f20a898d4aba02fd65b4a61e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseControl
+  selectObj: {fileID: 0}
+  XLIMIT: 8.5
+  ZLIMIT: 8.5
+  selectObjMove: 0
 --- !u!1 &1585857642
 GameObject:
   m_ObjectHideFlags: 0
@@ -20767,8 +20785,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7318849357697502559, guid: 740e2ff8863f2164389e3fc722681d90, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7318849357697502559, guid: 740e2ff8863f2164389e3fc722681d90, type: 3}
       propertyPath: sinVal
-      value: 0.04
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7318849357697502559, guid: 740e2ff8863f2164389e3fc722681d90, type: 3}
       propertyPath: sinType
@@ -21515,6 +21537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatMoveJerry
   floatSpeed: 0.005
+  rotSpeed: 10
 --- !u!114 &1701617381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22126,6 +22149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatMoveJerry
   floatSpeed: 0.005
+  rotSpeed: 10
 --- !u!114 &1708762706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25418,8 +25442,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7318849357697502559, guid: 740e2ff8863f2164389e3fc722681d90, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7318849357697502559, guid: 740e2ff8863f2164389e3fc722681d90, type: 3}
       propertyPath: sinVal
-      value: -0.04
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 0}
@@ -25986,7 +26014,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8753132746200753263, guid: 2b1e5a01bb850bc4aa379acd5a8fc5aa, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4335074818127436704, guid: 2b1e5a01bb850bc4aa379acd5a8fc5aa, type: 3}
@@ -27918,6 +27946,10 @@ PrefabInstance:
     - target: {fileID: 667880770115362332, guid: a7b36e6c06fe57b4fa6eaf1dfc7b02b4, type: 3}
       propertyPath: m_Name
       value: JerryBossAct
+      objectReference: {fileID: 0}
+    - target: {fileID: 667880770115362332, guid: a7b36e6c06fe57b4fa6eaf1dfc7b02b4, type: 3}
+      propertyPath: m_Layer
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 6751563622617481488, guid: a7b36e6c06fe57b4fa6eaf1dfc7b02b4, type: 3}
       propertyPath: m_LocalPosition.x

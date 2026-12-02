@@ -189,7 +189,7 @@ public class PointMove : BaseMove
 
         }
 
-        transform.rotation = MyLib.GetAngleRotationFunc2D(moveTrans[targetNo].position, transform, rotSpeed);
+        transform.rotation = MyLib.TargetRotation2D(moveTrans[targetNo].position, transform, rotSpeed);
 
     }
 

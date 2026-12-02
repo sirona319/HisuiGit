@@ -5,28 +5,31 @@ public class MouseControl : MonoBehaviour
 {
     public GameObject selectObj;
 
-    const int LEFT = 0;
-    const int RIGHT = 1;
-
     [SerializeField] float XLIMIT = 8.5f;
   //  [SerializeField] float YLIMIT = 0f;
     [SerializeField] float ZLIMIT = 8.5f;
 
+    [SerializeField] bool selectObjMove=false;
 
     void Update()
     {
 
         SetlectObjMove();
-        if (Mouse.current.leftButton.isPressed)
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             //MyLib.DebugRayViewCameraZ();
 
+            int mask = LayerMask.GetMask("Enemy");
 
-            if (MyLib.GetMouseRaycast(out RaycastHit hit))
-                selectObj = hit.transform.gameObject;
 
-            Debug.Log(selectObj);
-                //selectObj = MyLib.DebugRayViewCameraPosZ();
+            if (MyLib.GetMouseRaycast(out var hit, 1000, mask, true))
+            {
+                //selectObj = hit.transform.gameObject;
+
+                Debug.Log(hit.collider.name);
+            }
+
+            //selectObj = MyLib.DebugRayViewCameraPosZ();
 
             if (selectObj!= null )
             if(selectObj.isStatic)
@@ -42,7 +45,7 @@ public class MouseControl : MonoBehaviour
     {
         if (!Mouse.current.leftButton.isPressed) return;
         if (selectObj == null) return;
-
+        if (!selectObjMove) return;
         const float SPEED = 0.4f;
 
 

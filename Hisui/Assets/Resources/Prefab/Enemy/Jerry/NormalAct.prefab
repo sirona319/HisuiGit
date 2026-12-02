@@ -445,7 +445,7 @@ MonoBehaviour:
   moveTrans:
   - {fileID: 1137321843854377881}
   endLength: 0.1
-  speed: 7
+  speed: 5
   isLoop: 0
   changeMove: {fileID: 828228834766259091}
   changeMags:
@@ -464,7 +464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 250fea9a5de1e954e943c790704dc05e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatMoveJerry
-  floatSpeed: 0.005
+  floatSpeed: 1
+  rotSpeed: 400
 --- !u!114 &5265090245167398660
 MonoBehaviour:
   m_ObjectHideFlags: 0
